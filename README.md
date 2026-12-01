@@ -155,6 +155,9 @@ The base architecture above is the main one. Each project below is one applicati
 | [incentive-analytics-snowflake](https://github.com/harishsingi/incentive-analytics-snowflake) | `python -m src.build_gold` | Snowflake-style transformations for incentive dashboards, invoice and cost reporting |
 | [salesforce-crm-ingestion](https://github.com/harishsingi/salesforce-crm-ingestion) | `python -m src.src_to_pre` | Salesforce CRM ingestion: SRC/PRE/SEM, dedupe on record Id, deletes via is_deleted, self-healing incremental loads |
 | [data-quality-validation-framework](https://github.com/harishsingi/data-quality-validation-framework) | `python -m src.run_validation` | Data quality validation: rules as config, schema/null/duplicate/range/freshness checks, quarantine, pass/fail reporting |
+| [spark-performance-tuning](https://github.com/harishsingi/spark-performance-tuning) | `spark-tuning-run` | Spark tuning analysis: partition skew, shuffle sizing, broadcast vs shuffle join advice, validation + quarantine |
+| [snowflake-analytics-patterns](https://github.com/harishsingi/snowflake-analytics-patterns) | `snowflake-patterns-build` | Warehouse analytics patterns: staging, incremental merge, daily revenue mart, warehouse operating notes |
+| [api-ingestion-service](https://github.com/harishsingi/api-ingestion-service) | `api-ingestion-run` | API ingestion: paginated fetch with retries and backoff, schema validation, quarantine, watermark |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
