@@ -159,6 +159,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [snowflake-analytics-patterns](https://github.com/harishsingi/snowflake-analytics-patterns) | `snowflake-patterns-build` | Warehouse analytics patterns: staging, incremental merge, daily revenue mart, warehouse operating notes |
 | [api-ingestion-service](https://github.com/harishsingi/api-ingestion-service) | `api-ingestion-run` | API ingestion: paginated fetch with retries and backoff, schema validation, quarantine, watermark |
 | [ci-cd-data-pipelines](https://github.com/harishsingi/ci-cd-data-pipelines) | `bash ci/run_ci.sh` | CI/CD for data pipelines: schema contracts, quality gates, quarantine with reasons, deterministic artifact manifests |
+| [pyspark-medallion-lakehouse](https://github.com/harishsingi/pyspark-medallion-lakehouse) | `medallion-run --generate` | Databricks-style medallion lakehouse: Auto Loader-style ingestion, PySpark Bronze/Silver/Gold, Unity Catalog layout, star-schema gold marts |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
