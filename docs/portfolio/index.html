@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Harish Reddy — Senior Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0a0d12;
+  --bg2:#0e1219;
+  --surface:#12161f;
+  --surface2:#171d29;
+  --border:#232c3d;
+  --border-soft:#1b2331;
+  --text:#e9eef6;
+  --muted:#9aa7bb;
+  --muted2:#6f7d92;
+  --accent:#2dd4bf;
+  --accent-dim:rgba(45,212,191,.12);
+  --amber:#f5b942;
+  --amber-dim:rgba(245,185,66,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(10,13,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-soft)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 12px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--text);background:var(--surface2)}
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--border-soft);background:radial-gradient(900px 420px at 15% -10%, rgba(45,212,191,.08), transparent 60%), var(--bg)}
+.hero-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+.hero-role{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;color:var(--text);margin:0 0 14px}
+.hero-line{font-size:1.06rem;color:var(--muted);max-width:640px;margin:0 0 26px}
+.hero-line strong{color:var(--text);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.93rem;text-decoration:none;border:1px solid var(--border);cursor:pointer}
+.btn-primary{background:var(--accent);color:#06231f;border-color:var(--accent)}
+.btn-primary:hover{background:#5eead4}
+.btn-ghost{background:var(--surface);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.stack-row{display:flex;flex-wrap:wrap;gap:8px}
+.stack-chip{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px}
+.live-strip{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--border-soft);font-size:.88rem;color:var(--muted)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:7px;vertical-align:middle}
+section{padding:52px 0}
+.sec-head{margin-bottom:8px}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.sec-head p{color:var(--muted);margin:0;max-width:720px}
+.sec-kicker{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+/* Architecture */
+.arch-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:28px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.arch-step{padding:20px 18px;border-right:1px solid var(--border-soft);position:relative}
+.arch-step:last-child{border-right:none}
+.arch-step .num{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--accent);letter-spacing:.1em}
+.arch-step h3{margin:8px 0 6px;font-size:1rem}
+.arch-step p{margin:0;font-size:.86rem;color:var(--muted)}
+.arch-step .tools{margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted2);line-height:1.7}
+.arch-arrow{display:none}
+.arch-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.arch-note{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px}
+.arch-note h3{margin:0 0 6px;font-size:.98rem}
+.arch-note p{margin:0;font-size:.88rem;color:var(--muted)}
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 8px}
+.searchbox{flex:1 1 240px;position:relative}
+.searchbox input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:11px 14px 11px 38px;font-size:.95rem;font-family:inherit;min-height:44px}
+.searchbox input::placeholder{color:var(--muted2)}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.55}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:38px;font-family:inherit}
+.pill:hover{color:var(--text);border-color:var(--muted2)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#06231f}
+.pill .count{opacity:.65;font-family:"JetBrains Mono",monospace;font-size:.75rem;margin-left:4px}
+.status-line{font-size:.85rem;color:var(--muted2);margin:10px 0 18px;font-family:"JetBrains Mono",monospace}
+/* Repo grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--border)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cat-pill{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid}
+.cat-Pipelines{color:#2dd4bf;background:rgba(45,212,191,.09);border-color:rgba(45,212,191,.35)}
+.cat-Lakehouse{color:#7dd3fc;background:rgba(125,211,252,.09);border-color:rgba(125,211,252,.35)}
+.cat-Streaming{color:#f5b942;background:rgba(245,185,66,.09);border-color:rgba(245,185,66,.35)}
+.cat-ML{color:#fda4af;background:rgba(253,164,175,.09);border-color:rgba(253,164,175,.35)}
+.cat-Analytics{color:#6ee7b7;background:rgba(110,231,183,.09);border-color:rgba(110,231,183,.35)}
+.cat-Platform{color:#c4b5fd;background:rgba(196,181,253,.09);border-color:rgba(196,181,253,.35)}
+.cat-DataQuality{color:#fdba74;background:rgba(253,186,116,.09);border-color:rgba(253,186,116,.35)}
+.lang{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.lang-dot{width:8px;height:8px;border-radius:50%;background:#f1e05a;display:inline-block}
+.lang-dot.py{background:#3572A5}.lang-dot.hcl{background:#844FBA}
+.card h3{margin:0;font-size:1.05rem;letter-spacing:-.01em;overflow-wrap:anywhere}
+.card h3 a{color:var(--text);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.card .desc{margin:0;font-size:.9rem;color:var(--muted);flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.card .date{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--muted2)}
+.gh-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700}
+.gh-btn:hover{border-color:var(--accent);color:var(--accent)}
+.skeleton{height:170px;border-radius:var(--radius);border:1px solid var(--border-soft);background:linear-gradient(100deg,var(--surface) 40%,var(--surface2) 50%,var(--surface) 60%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.empty-box{border:1px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+/* Methods */
+.method-card .desc{font-size:.93rem;color:var(--text)}
+.bw{font-size:.87rem;margin:0}
+.bw b{display:block;font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.bw-best b{color:var(--accent)}
+.bw-watch b{color:var(--amber)}
+.bw span{color:var(--muted)}
+.proof{margin-top:auto;padding-top:10px;border-top:1px solid var(--border-soft);font-size:.84rem}
+.proof a{font-weight:700;text-decoration:none}
+.proof a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted2);border:1px solid var(--border-soft);border-radius:999px;padding:3px 9px}
+/* Assistant */
+.assistant{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-top:26px}
+.assistant-head{padding:18px 22px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.assistant-head h3{margin:0;font-size:1.05rem}
+.assistant-head p{margin:0;width:100%;font-size:.87rem;color:var(--muted)}
+.assistant-body{padding:22px}
+.q-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.q-chip{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:10px 16px;font-size:.9rem;font-weight:600;cursor:pointer;min-height:44px;font-family:inherit;text-align:left}
+.q-chip:hover{border-color:var(--accent);color:var(--accent)}
+.q-chip.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
+.answer-box{background:var(--bg2);border:1px solid var(--border-soft);border-radius:12px;padding:18px 20px;min-height:110px}
+.answer-box .a-label{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.answer-box .a-text{margin:0;font-size:.97rem;color:var(--text)}
+.answer-box .a-text a{font-weight:600}
+.answer-box ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.answer-box ul li{margin-bottom:5px}
+.answer-box ul a{color:var(--accent)}
+footer{border-top:1px solid var(--border-soft);padding:30px 0 44px;color:var(--muted2);font-size:.87rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .arch-flow{grid-template-columns:1fr 1fr}
+  .arch-step{border-bottom:1px solid var(--border-soft)}
+  .arch-notes{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .arch-flow{grid-template-columns:1fr}
+  .arch-step{border-right:none}
+  .hero{padding:44px 0 36px}
+  section{padding:40px 0}
+  .topbar-in{flex-wrap:wrap;gap:6px}
+  .brand{font-size:.95rem}
+  .nav{gap:2px}
+  .nav a{padding:9px 8px;font-size:.84rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .skeleton{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Harish Reddy</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#architecture">Architecture</a>
+      <a href="#projects">Projects</a>
+      <a href="#methods">Methods</a>
+      <a href="#ask">Ask</a>
+      <a href="https://github.com/harishsingi" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero-eyebrow">Portfolio · Live from GitHub</p>
+      <h1>Harish Reddy Singi Reddy</h1>
+      <p class="hero-role">Senior Data Engineer</p>
+      <p class="hero-line">Building <strong>cloud data platforms on AWS</strong> with Python, PySpark, Iceberg, dbt and Airflow — one base platform, with every project an application of it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Browse projects</a>
+        <a class="btn btn-ghost" href="https://github.com/harishsingi" target="_blank" rel="noopener">github.com/harishsingi ↗</a>
+      </div>
+      <div class="stack-row" aria-label="Core stack">
+        <span class="stack-chip">Python</span>
+        <span class="stack-chip">PySpark</span>
+        <span class="stack-chip">Apache Iceberg</span>
+        <span class="stack-chip">dbt</span>
+        <span class="stack-chip">Airflow</span>
+        <span class="stack-chip">AWS · S3 / Glue / Athena</span>
+        <span class="stack-chip">Kafka</span>
+        <span class="stack-chip">Terraform</span>
+      </div>
+      <div class="live-strip">
+        <span><span class="live-dot" aria-hidden="true"></span><span id="liveStatus">Loading repositories from the GitHub API…</span></span>
+        <span id="liveCount"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">The main architecture</p>
+        <h2>One base platform. Every project is an application of it.</h2>
+        <p>All of the repositories below plug into the same platform shape: land data once, store it in an open lakehouse, transform and check it in the open, then serve it. Individual projects swap a source, a transform, or a serving layer — the platform underneath stays the same.</p>
+      </div>
+      <div class="arch-flow" role="img" aria-label="Base platform flow: sources, ingestion, lakehouse storage on S3 and Iceberg, transformation with Spark and dbt, quality gates, then serving via Athena and dashboards">
+        <div class="arch-step">
+          <span class="num">01 · SOURCES</span>
+          <h3>APIs &amp; events</h3>
+          <p>REST APIs, CRM extracts, files, and event streams arrive on their own schedules.</p>
+          <p class="tools">REST · Kafka / Kinesis<br>Files · Web events</p>
+        </div>
+        <div class="arch-step">
+          <span class="num">02 · INGESTION</span>
+          <h3>Land it, unchanged</h3>
+          <p>Incremental loads driven by watermarks, with retries, pagination handling, and quarantine for bad records.</p>
+          <p class="tools">Glue · Lambda · Python<br>Watermark delta</p>
+        </div>
+        <div class="arch-step">
+          <span class="num">03 · LAKEHOUSE</span>
+          <h3>Bronze → Silver → Gold</h3>
+          <p>Raw data kept as it arrived, then cleaned and modelled in Iceberg tables with snapshot time travel.</p>
+          <p class="tools">S3 · Apache Iceberg<br>Medallion layers</p>
+        </div>
+        <div class="arch-step">
+          <span class="num">04 · TRANSFORM &amp; CHECK</span>
+          <h3>Model it, gate it</h3>
+          <p>Spark and dbt build the marts. Quality gates run before anything is promoted downstream.</p>
+          <p class="tools">PySpark · dbt · Airflow<br>Data quality gates</p>
+        </div>
+        <div class="arch-step">
+          <span class="num">05 · SERVING</span>
+          <h3>Query &amp; report</h3>
+          <p>Gold tables served for ad-hoc SQL, dashboards, and ML feature building.</p>
+          <p class="tools">Athena · Snowflake<br>Dashboards · ML features</p>
+        </div>
+      </div>
+      <div class="arch-notes">
+        <div class="arch-note">
+          <h3>Idempotent by default</h3>
+          <p>Re-running a load replays safely: watermark deltas, dedupe, and merge logic mean a failed job never needs a risky full reload.</p>
+        </div>
+        <div class="arch-note">
+          <h3>History is preserved</h3>
+          <p>SCD Type 1/2 modelling and Iceberg snapshots keep point-in-time truth, so reports can be reproduced as they were.</p>
+        </div>
+        <div class="arch-note">
+          <h3>Nothing ships unchecked</h3>
+          <p>Schema, freshness, null, duplicate, and range checks gate every layer. Failures go to quarantine, not downstream.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="background:var(--bg2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Projects</p>
+        <h2>Repositories, live from GitHub</h2>
+        <p>Fetched in your browser from the public GitHub API for <span class="mono">harishsingi</span>, newest first. Each card carries the description and primary language exactly as they appear on GitHub.</p>
+      </div>
+      <div class="controls">
+        <div class="searchbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e9eef6" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="repoSearch" type="search" placeholder="Search repositories…" aria-label="Search repositories">
+        </div>
+      </div>
+      <div class="pills" id="catPills" role="group" aria-label="Filter by category"></div>
+      <p class="status-line" id="repoStatus" aria-live="polite"></p>
+      <div class="grid" id="repoGrid" aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div id="repoEmpty" class="empty-box" hidden>No repositories match that search and filter. <button class="pill" id="clearRepoFilters" type="button" style="margin-left:8px">Clear filters</button></div>
+    </div>
+  </section>
+
+  <!-- METHODS -->
+  <section id="methods">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Field guide</p>
+        <h2>Methods field guide</h2>
+        <p>The techniques used across the platform, in plain language — what each one is for, where it earns its keep, and where it bites. Every card links to the repository that proves it.</p>
+      </div>
+      <div class="controls">
+        <div class="searchbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e9eef6" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="methodSearch" type="search" placeholder="Search methods — try “delta”, “history”, “slow job”…" aria-label="Search methods">
+        </div>
+      </div>
+      <div class="pills" id="tagPills" role="group" aria-label="Filter methods by tag"></div>
+      <p class="status-line" id="methodStatus" aria-live="polite"></p>
+      <div class="grid" id="methodGrid"></div>
+      <div id="methodEmpty" class="empty-box" hidden>No methods match. <button class="pill" id="clearMethodFilters" type="button" style="margin-left:8px">Clear filters</button></div>
+    </div>
+  </section>
+
+  <!-- ASSISTANT -->
+  <section id="ask" style="background:var(--bg2);border-top:1px solid var(--border-soft)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Guided tour</p>
+        <h2>Ask the portfolio</h2>
+        <p>A small guided panel that runs entirely in this page. It answers only from what is on this portfolio — the projects, the platform, and the methods above. Tap a question to begin.</p>
+      </div>
+      <div class="assistant">
+        <div class="assistant-head">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h3>Portfolio guide</h3>
+          <p>Offline · Portfolio-only · No account, no tracking — answers are drawn from this page alone.</p>
+        </div>
+        <div class="assistant-body">
+          <div class="q-chips" id="qChips" role="group" aria-label="Suggested questions"></div>
+          <div class="answer-box" id="answerBox" aria-live="polite">
+            <p class="a-label">Guide</p>
+            <p class="a-text">Tap one of the questions above and I will walk you to the right part of the portfolio — the platform first, then the projects that apply it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Harish Reddy Singi Reddy · Senior Data Engineer</span>
+    <span>Repositories load live from <a href="https://github.com/harishsingi" target="_blank" rel="noopener">github.com/harishsingi</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var GH_USER = "harishsingi";
+  var API = "https://api.github.com/users/" + GH_USER + "/repos?per_page=100&sort=created&direction=desc";
+
+  /* ---------- Category assignment ---------- */
+  var CATEGORY_MAP = {
+    "data-observability-monitoring": "Data Quality",
+    "pyspark-medallion-lakehouse": "Lakehouse",
+    "ci-cd-data-pipelines": "Platform",
+    "api-ingestion-service": "Pipelines",
+    "snowflake-analytics-patterns": "Analytics",
+    "spark-performance-tuning": "Platform",
+    "terraform-aws-data-infra": "Platform",
+    "dbt-transformation-models": "Analytics",
+    "kafka-streaming-ingestion": "Streaming",
+    "airflow-pipeline-orchestration": "Pipelines",
+    "data-quality-validation-framework": "Data Quality",
+    "salesforce-crm-ingestion": "Pipelines",
+    "incentive-analytics-snowflake": "Analytics",
+    "people-analytics-warehouse": "Analytics",
+    "credit-fraud-risk-model": "ML",
+    "demand-forecasting-ml": "ML",
+    "hive-to-iceberg-lakehouse": "Lakehouse",
+    "aws-data-pipeline-starter-kit": "Platform",
+    "harishsingi": "Platform"
+  };
+  var CATEGORIES = ["Pipelines","Lakehouse","Streaming","ML","Analytics","Platform","Data Quality"];
+  function catClass(c){ return "cat-" + c.replace(/\s+/g,""); }
+  function guessCategory(repo){
+    if (CATEGORY_MAP[repo.name]) return CATEGORY_MAP[repo.name];
+    var s = (repo.name + " " + (repo.description||"")).toLowerCase();
+    if (/kafka|kinesis|stream/.test(s)) return "Streaming";
+    if (/quality|observability|validation|contract/.test(s)) return "Data Quality";
+    if (/iceberg|delta|medallion|lakehouse/.test(s)) return "Lakehouse";
+    if (/forecast|fraud|model|feature|ml\b|machine learning/.test(s)) return "ML";
+    if (/dbt|snowflake|analytics|dashboard|warehouse/.test(s)) return "Analytics";
+    if (/terraform|infra|ci-cd|cicd|platform|starter/.test(s)) return "Platform";
+    return "Pipelines";
+  }
+
+  /* ---------- Snapshot fallback (real GitHub data, captured at build time) ---------- */
+  var FALLBACK = [
+    {name:"data-observability-monitoring", description:"Data observability: freshness, volume, schema drift, null-rate and SLA checks with severity alerts", language:"Python", html_url:"https://github.com/harishsingi/data-observability-monitoring", created_at:"2026-12-03T04:36:58Z"},
+    {name:"pyspark-medallion-lakehouse", description:"PySpark medallion lakehouse: Auto Loader-style ingestion, Bronze/Silver/Gold, Unity Catalog layout, star schema", language:"Python", html_url:"https://github.com/harishsingi/pyspark-medallion-lakehouse", created_at:"2026-12-02T16:01:44Z"},
+    {name:"ci-cd-data-pipelines", description:"CI/CD for data pipelines: schema contracts, quality gates, deterministic artifact manifests", language:"Python", html_url:"https://github.com/harishsingi/ci-cd-data-pipelines", created_at:"2026-12-02T04:37:44Z"},
+    {name:"api-ingestion-service", description:"API ingestion service: retries with backoff, pagination, watermark delta, validation and quarantine", language:"Python", html_url:"https://github.com/harishsingi/api-ingestion-service", created_at:"2026-12-01T04:39:02Z"},
+    {name:"snowflake-analytics-patterns", description:"Snowflake analytics patterns: staged loads, dedupe, gold models for dashboards", language:"Python", html_url:"https://github.com/harishsingi/snowflake-analytics-patterns", created_at:"2026-12-01T04:38:54Z"},
+    {name:"spark-performance-tuning", description:"PySpark performance tuning: partitioning, joins, caching, and execution-plan driven fixes with benchmarks", language:"Python", html_url:"https://github.com/harishsingi/spark-performance-tuning", created_at:"2026-12-01T04:38:47Z"},
+    {name:"terraform-aws-data-infra", description:"Terraform modules for AWS data infrastructure: lakehouse storage, Glue, IAM, tested with terraform test", language:"HCL", html_url:"https://github.com/harishsingi/terraform-aws-data-infra", created_at:"2026-11-26T04:50:33Z"},
+    {name:"dbt-transformation-models", description:"dbt project: staging to marts, semantic layer with metrics, hand-written macros, SCD2 snapshots, 125 build checks", language:"Python", html_url:"https://github.com/harishsingi/dbt-transformation-models", created_at:"2026-11-25T04:45:02Z"},
+    {name:"kafka-streaming-ingestion", description:"Kafka streaming ingestion: idempotent sink, per-partition watermarks, dead-letter routing, replay dedupe", language:"Python", html_url:"https://github.com/harishsingi/kafka-streaming-ingestion", created_at:"2026-11-24T04:40:54Z"},
+    {name:"airflow-pipeline-orchestration", description:"Airflow orchestration: daily ETL DAG, weekly rollup, custom data quality operator, partition sensors", language:"Python", html_url:"https://github.com/harishsingi/airflow-pipeline-orchestration", created_at:"2026-11-23T04:38:35Z"},
+    {name:"data-quality-validation-framework", description:"Data quality validation: rules as config, schema, null, duplicate, range and freshness checks, quarantine", language:"Python", html_url:"https://github.com/harishsingi/data-quality-validation-framework", created_at:"2026-11-22T20:44:50Z"},
+    {name:"salesforce-crm-ingestion", description:"CRM ingestion with watermark delta: Athena MAX(timestamp), SRC/PRE/SEM layers, dedupe, self-healing loads", language:"Python", html_url:"https://github.com/harishsingi/salesforce-crm-ingestion", created_at:"2026-11-22T05:11:38Z"},
+    {name:"incentive-analytics-snowflake", description:"Snowflake transformations for incentive analytics: tiering, payment estimates, historic trend flags", language:"Python", html_url:"https://github.com/harishsingi/incentive-analytics-snowflake", created_at:"2026-11-22T04:45:54Z"},
+    {name:"people-analytics-warehouse", description:"Governed HR warehouse: lifecycle data, SCD Type 1/2, attrition and headcount reporting, access controls", language:"Python", html_url:"https://github.com/harishsingi/people-analytics-warehouse", created_at:"2026-11-22T04:45:37Z"},
+    {name:"credit-fraud-risk-model", description:"Interpretable fraud and risk scoring for credit eligibility, with calibration and per-feature contributions", language:"Python", html_url:"https://github.com/harishsingi/credit-fraud-risk-model", created_at:"2026-11-22T04:45:18Z"},
+    {name:"demand-forecasting-ml", description:"ML demand forecasting: point-in-time features, seasonal model, walk-forward backtest, driver summary", language:"Python", html_url:"https://github.com/harishsingi/demand-forecasting-ml", created_at:"2026-11-22T04:45:01Z"},
+    {name:"hive-to-iceberg-lakehouse", description:"Hive to Apache Iceberg lakehouse migration with snapshot time travel, quarantine, and Airflow orchestration", language:"Python", html_url:"https://github.com/harishsingi/hive-to-iceberg-lakehouse", created_at:"2026-11-22T04:44:43Z"},
+    {name:"aws-data-pipeline-starter-kit", description:"Production-grade AWS data pipeline: Glue, EMR, Lambda, S3, Athena, Terraform, data quality gates", language:"Python", html_url:"https://github.com/harishsingi/aws-data-pipeline-starter-kit", created_at:"2026-11-22T04:44:24Z"},
+    {name:"harishsingi", description:"Senior Data Engineer portfolio: base platform architecture, lakehouse, streaming, ML and data quality projects", language:null, html_url:"https://github.com/harishsingi/harishsingi", created_at:"2026-11-22T04:44:05Z"}
+  ];
+
+  /* ---------- Repo rendering ---------- */
+  var repos = [];
+  var activeCat = "All";
+  var repoGrid = document.getElementById("repoGrid");
+  var repoStatus = document.getElementById("repoStatus");
+  var repoEmpty = document.getElementById("repoEmpty");
+  var repoSearch = document.getElementById("repoSearch");
+  var catPills = document.getElementById("catPills");
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtDate(iso){
+    try { var d = new Date(iso); return d.toLocaleDateString("en-US",{month:"short", day:"numeric", year:"numeric"}); } catch(e){ return ""; }
+  }
+  function ghIcon(){
+    return '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
+  }
+
+  function buildCatPills(){
+    var counts = {};
+    repos.forEach(function(r){ var c = guessCategory(r); counts[c] = (counts[c]||0)+1; });
+    var html = '<button type="button" class="pill' + (activeCat==="All" ? " active" : "") + '" data-cat="All">All<span class="count">' + repos.length + '</span></button>';
+    CATEGORIES.forEach(function(c){
+      if (!counts[c]) return;
+      html += '<button type="button" class="pill' + (activeCat===c ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '<span class="count">' + counts[c] + '</span></button>';
+    });
+    catPills.innerHTML = html;
+    var btns = catPills.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){ activeCat = this.getAttribute("data-cat"); buildCatPills(); renderRepos(); });
+    }
+  }
+
+  function renderRepos(){
+    var q = (repoSearch.value || "").trim().toLowerCase();
+    var list = repos.filter(function(r){
+      var cat = guessCategory(r);
+      if (activeCat !== "All" && cat !== activeCat) return false;
+      if (!q) return true;
+      return (r.name + " " + (r.description||"") + " " + (r.language||"") + " " + cat).toLowerCase().indexOf(q) !== -1;
+    });
+    list.sort(function(a,b){ return new Date(b.created_at) - new Date(a.created_at); });
+    if (!list.length){
+      repoGrid.innerHTML = "";
+      repoEmpty.hidden = false;
+      repoStatus.textContent = "0 repositories shown";
+      return;
+    }
+    repoEmpty.hidden = true;
+    repoStatus.textContent = "Showing " + list.length + " of " + repos.length + " repositories · newest first";
+    repoGrid.innerHTML = list.map(function(r){
+      var cat = guessCategory(r);
+      var lang = r.language ? '<span class="lang"><span class="lang-dot ' + (r.language==="HCL" ? "hcl" : "py") + '"></span>' + esc(r.language) + '</span>' : '<span class="lang">—</span>';
+      return '<article class="card">'
+        + '<div class="card-top"><span class="cat-pill ' + catClass(cat) + '">' + esc(cat) + '</span>' + lang + '</div>'
+        + '<h3><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a></h3>'
+        + '<p class="desc">' + esc(r.description || "No description on GitHub yet.") + '</p>'
+        + '<div class="meta"><span class="date">' + esc(fmtDate(r.created_at)) + '</span>'
+        + '<a class="gh-btn" href="' + esc(r.html_url) + '" target="_blank" rel="noopener">' + ghIcon() + ' GitHub</a></div>'
+        + '</article>';
+    }).join("");
+  }
+
+  repoSearch.addEventListener("input", renderRepos);
+  document.getElementById("clearRepoFilters").addEventListener("click", function(){
+    repoSearch.value = ""; activeCat = "All"; buildCatPills(); renderRepos();
+  });
+
+  function setRepos(data, live, note){
+    repos = (data || []).filter(function(r){ return !r.fork; });
+    var ls = document.getElementById("liveStatus");
+    var lc = document.getElementById("liveCount");
+    if (live){
+      ls.innerHTML = "Live — fetched just now from api.github.com";
+      lc.textContent = repos.length + " public repositories";
+    } else {
+      ls.textContent = note || "Showing the latest snapshot — live fetch was unavailable in this browser.";
+      lc.textContent = repos.length + " public repositories (snapshot)";
+    }
+    buildCatPills();
+    renderRepos();
+  }
+
+  fetch(API, { headers: { "Accept": "application/vnd.github+json" } })
+    .then(function(res){ if (!res.ok) throw new Error("GitHub API " + res.status); return res.json(); })
+    .then(function(data){ setRepos(data, true); })
+    .catch(function(){ setRepos(FALLBACK, false); });
+
+  /* ---------- Methods field guide ---------- */
+  var METHODS = [
+    { name:"Apache Iceberg", tags:["lakehouse","storage"], desc:"An open table format that gives a data lake transactions, schema evolution, and snapshot time travel.", best:"Large lakehouse tables that need safe upserts, history, and rollback without copying data.", watch:"Small files and un-compacted snapshots pile up fast — plan compaction and snapshot expiry from day one.", repo:"hive-to-iceberg-lakehouse", repoLabel:"hive-to-iceberg-lakehouse" },
+    { name:"dbt transformations", tags:["transforms","analytics"], desc:"SQL models built in layers — staging to marts — with tests, documentation, and a semantic layer on top.", best:"Warehouse and lakehouse modelling where many people need the same, tested definitions of a metric.", watch:"A model is only as trustworthy as its tests. Untested joins quietly duplicate rows and inflate numbers.", repo:"dbt-transformation-models", repoLabel:"dbt-transformation-models" },
+    { name:"Spark tuning", tags:["performance","transforms"], desc:"Reading the execution plan first, then fixing partitioning, joins, and caching where the plan says the time goes.", best:"PySpark jobs that are slow or expensive because of shuffle, skew, or repeated computation.", watch:"Caching and bigger clusters mask a bad plan for a while. Fix the join and the partition layout first.", repo:"spark-performance-tuning", repoLabel:"spark-performance-tuning" },
+    { name:"Watermark delta ingestion", tags:["ingestion","pipelines"], desc:"Load only what changed: read the max timestamp already landed, then query the source for rows after it.", best:"API and CRM sources where a full reload is slow, costly, or risks missing records when a job fails.", watch:"Clock skew and late-arriving updates can slip past a timestamp watermark — dedupe on keys as a safety net.", repo:"salesforce-crm-ingestion", repoLabel:"salesforce-crm-ingestion" },
+    { name:"SCD Type 1 / 2", tags:["modeling","history"], desc:"Type 1 overwrites a changed attribute; Type 2 keeps a new row, so history stays queryable as it was.", best:"Dimensions like people, accounts, and products where reports must reflect the state at the time.", watch:"Type 2 everywhere explodes row counts. Choose per attribute, and be explicit about effective dates.", repo:"people-analytics-warehouse", repoLabel:"people-analytics-warehouse" },
+    { name:"Data quality gates", tags:["quality","pipelines"], desc:"Schema, null, duplicate, range, and freshness checks that must pass before data is promoted downstream.", best:"Any layer other people consume — gates turn silent bad data into a loud, quarantined failure.", watch:"Gates that only warn get ignored. Block promotion on failure, and route bad rows to quarantine with reasons.", repo:"data-quality-validation-framework", repoLabel:"data-quality-validation-framework" },
+    { name:"Medallion architecture", tags:["architecture","lakehouse"], desc:"Bronze keeps data as it arrived, Silver cleans and conforms it, Gold models it for consumption.", best:"A lakehouse serving many use cases from the same sources, each at a different level of trust.", watch:"Layers only help if promotion rules are strict. Letting raw data leak into Gold defeats the point.", repo:"pyspark-medallion-lakehouse", repoLabel:"pyspark-medallion-lakehouse" },
+    { name:"Feature engineering with backtesting", tags:["ml","analytics"], desc:"Point-in-time features scored with a walk-forward backtest, so a model is judged only on data it could have seen.", best:"Forecasting and risk models where leakage would flatter offline scores and fail in production.", watch:"A feature built from future information is leakage, however accurate it looks. Check the as-of date on every join.", repo:"demand-forecasting-ml", repoLabel:"demand-forecasting-ml" }
+  ];
+  var ALL_TAGS = [];
+  METHODS.forEach(function(m){ m.tags.forEach(function(t){ if (ALL_TAGS.indexOf(t)===-1) ALL_TAGS.push(t); }); });
+  var activeTag = "All";
+  var methodGrid = document.getElementById("methodGrid");
+  var methodSearch = document.getElementById("methodSearch");
+  var tagPills = document.getElementById("tagPills");
+  var methodStatus = document.getElementById("methodStatus");
+  var methodEmpty = document.getElementById("methodEmpty");
+
+  function buildTagPills(){
+    var html = '<button type="button" class="pill' + (activeTag==="All" ? " active" : "") + '" data-tag="All">All methods<span class="count">' + METHODS.length + '</span></button>';
+    ALL_TAGS.forEach(function(t){
+      var n = METHODS.filter(function(m){ return m.tags.indexOf(t)!==-1; }).length;
+      html += '<button type="button" class="pill' + (activeTag===t ? " active" : "") + '" data-tag="' + esc(t) + '">' + esc(t) + '<span class="count">' + n + '</span></button>';
+    });
+    tagPills.innerHTML = html;
+    var btns = tagPills.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){ activeTag = this.getAttribute("data-tag"); buildTagPills(); renderMethods(); });
+    }
+  }
+  function renderMethods(){
+    var q = (methodSearch.value || "").trim().toLowerCase();
+    var list = METHODS.filter(function(m){
+      if (activeTag !== "All" && m.tags.indexOf(activeTag)===-1) return false;
+      if (!q) return true;
+      return (m.name + " " + m.desc + " " + m.best + " " + m.watch + " " + m.tags.join(" ")).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!list.length){
+      methodGrid.innerHTML = ""; methodEmpty.hidden = false;
+      methodStatus.textContent = "0 methods shown";
+      return;
+    }
+    methodEmpty.hidden = true;
+    methodStatus.textContent = "Showing " + list.length + " of " + METHODS.length + " methods";
+    methodGrid.innerHTML = list.map(function(m){
+      var url = "https://github.com/" + GH_USER + "/" + m.repo;
+      return '<article class="card method-card">'
+        + '<h3>' + esc(m.name) + '</h3>'
+        + '<p class="desc">' + esc(m.desc) + '</p>'
+        + '<p class="bw bw-best"><b>Best for</b><span>' + esc(m.best) + '</span></p>'
+        + '<p class="bw bw-watch"><b>Watch out</b><span>' + esc(m.watch) + '</span></p>'
+        + '<div class="tags">' + m.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>'
+        + '<div class="proof">Proved in → <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(m.repoLabel) + ' ↗</a></div>'
+        + '</article>';
+    }).join("");
+  }
+  methodSearch.addEventListener("input", renderMethods);
+  document.getElementById("clearMethodFilters").addEventListener("click", function(){
+    methodSearch.value = ""; activeTag = "All"; buildTagPills(); renderMethods();
+  });
+  buildTagPills();
+  renderMethods();
+
+  /* ---------- Guided assistant (offline, portfolio-only) ---------- */
+  var QA = [
+    { q:"Who built this?", label:"Who built this?",
+      html:'<p class="a-text">Harish Reddy Singi Reddy, a Senior Data Engineer. This portfolio is his own work: the base platform design, every repository listed above, and the methods in the field guide. The project cards load live from his public GitHub account, <a href="https://github.com/harishsingi" target="_blank" rel="noopener">github.com/harishsingi</a>.</p>' },
+    { q:"What does Harish do?", label:"What does Harish do?",
+      html:'<p class="a-text">He builds cloud data platforms on AWS with Python, PySpark, Iceberg, dbt and Airflow. In practice that means incremental ingestion from APIs and event streams, an Iceberg lakehouse organised as Bronze, Silver and Gold, Spark and dbt transformations, and data quality gates before anything reaches a dashboard or a model. Start with the <a href="#architecture">base platform</a> above — everything else is an application of it.</p>' },
+    { q:"Which projects should I look at?", label:"Which projects should I look at?",
+      html:'<p class="a-text">Three good entry points, depending on what you care about:</p><ul>'
+        + '<li><a href="https://github.com/harishsingi/aws-data-pipeline-starter-kit" target="_blank" rel="noopener">aws-data-pipeline-starter-kit</a> — the base platform itself: Glue, EMR, Lambda, S3, Athena, Terraform, and quality gates.</li>'
+        + '<li><a href="https://github.com/harishsingi/hive-to-iceberg-lakehouse" target="_blank" rel="noopener">hive-to-iceberg-lakehouse</a> — the lakehouse story: a Hive to Iceberg migration with snapshot time travel.</li>'
+        + '<li><a href="https://github.com/harishsingi/salesforce-crm-ingestion" target="_blank" rel="noopener">salesforce-crm-ingestion</a> — the ingestion story: watermark delta done the careful way, with dedupe and self-healing loads.</li></ul>'
+        + '<p class="a-text" style="margin-top:10px">For streaming, see kafka-streaming-ingestion; for ML, demand-forecasting-ml and credit-fraud-risk-model in the <a href="#projects">project grid</a>.</p>' },
+    { q:"How is the base platform built?", label:"How is the base platform built?",
+      html:'<p class="a-text">Five stages, in order. <strong>Sources</strong> — APIs, CRM extracts, files and event streams. <strong>Ingestion</strong> — incremental, watermark-driven loads with retries and quarantine, built with Glue, Lambda and Python. <strong>Lakehouse</strong> — S3 and Apache Iceberg, organised Bronze → Silver → Gold. <strong>Transform &amp; check</strong> — PySpark and dbt build the marts under Airflow, with quality gates before promotion. <strong>Serving</strong> — Athena and warehouse tables for SQL, dashboards and ML features. The full diagram is in the <a href="#architecture">Architecture section</a>, and aws-data-pipeline-starter-kit is its working reference implementation.</p>' }
+  ];
+  var qChips = document.getElementById("qChips");
+  var answerBox = document.getElementById("answerBox");
+  qChips.innerHTML = QA.map(function(item, i){
+    return '<button type="button" class="q-chip" data-i="' + i + '">' + esc(item.q) + '</button>';
+  }).join("");
+  var chips = qChips.querySelectorAll(".q-chip");
+  for (var j=0;j<chips.length;j++){
+    chips[j].addEventListener("click", function(){
+      var idx = parseInt(this.getAttribute("data-i"), 10);
+      for (var k=0;k<chips.length;k++) chips[k].classList.remove("active");
+      this.classList.add("active");
+      answerBox.innerHTML = '<p class="a-label">' + esc(QA[idx].label) + '</p>' + QA[idx].html;
+      answerBox.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    });
+  }
+})();
+</script>
+</body>
+</html>
