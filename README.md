@@ -163,6 +163,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [ci-cd-data-pipelines](https://github.com/harishsingi/ci-cd-data-pipelines) | `bash ci/run_ci.sh` | CI/CD for data pipelines: schema contracts, quality gates, quarantine with reasons, deterministic artifact manifests |
 | [pyspark-medallion-lakehouse](https://github.com/harishsingi/pyspark-medallion-lakehouse) | `medallion-run --generate` | Databricks-style medallion lakehouse: Auto Loader-style ingestion, PySpark Bronze/Silver/Gold, Unity Catalog layout, star-schema gold marts |
 | [data-observability-monitoring](https://github.com/harishsingi/data-observability-monitoring) | `python -m data_observability` | Data observability: freshness, volume, schema-drift, null-rate and SLA checks with severity-based alert routing |
+| [dbt-databricks-deployment](https://github.com/harishsingi/dbt-databricks-deployment) | `python -m dbt_deploy plan` | dbt deployment: branch policy, main-only production deploys, scheduled jobs with service-token hygiene, semantic metrics and lineage |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
