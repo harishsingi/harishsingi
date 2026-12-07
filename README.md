@@ -166,6 +166,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [dbt-databricks-deployment](https://github.com/harishsingi/dbt-databricks-deployment) | `python -m dbt_deploy plan` | dbt deployment: branch policy, main-only production deploys, scheduled jobs with service-token hygiene, semantic metrics and lineage |
 | [kinesis-stream-processing](https://github.com/harishsingi/kinesis-stream-processing) | `python -m kinesis_stream` | Stream processing: per-shard checkpointing, watermark with allowed lateness, idempotent versioned sink, quarantine with reasons |
 | [snowflake-cost-governance](https://github.com/harishsingi/snowflake-cost-governance) | `python -m snowflake_cost` | Warehouse cost governance: sizing advice from queue/spill evidence, auto-suspend/resume policy, resource-monitor coverage, cost attribution, RBAC review |
+| [delta-lake-time-travel](https://github.com/harishsingi/delta-lake-time-travel) | `python -m delta_time_travel` | Versioned table: JSON transaction log, time travel by version or timestamp, restore that rolls a bad load back as a new commit, atomic schema validation, optimistic concurrency |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
