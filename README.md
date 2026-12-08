@@ -167,6 +167,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [kinesis-stream-processing](https://github.com/harishsingi/kinesis-stream-processing) | `python -m kinesis_stream` | Stream processing: per-shard checkpointing, watermark with allowed lateness, idempotent versioned sink, quarantine with reasons |
 | [snowflake-cost-governance](https://github.com/harishsingi/snowflake-cost-governance) | `python -m snowflake_cost` | Warehouse cost governance: sizing advice from queue/spill evidence, auto-suspend/resume policy, resource-monitor coverage, cost attribution, RBAC review |
 | [delta-lake-time-travel](https://github.com/harishsingi/delta-lake-time-travel) | `python -m delta_time_travel` | Versioned table: JSON transaction log, time travel by version or timestamp, restore that rolls a bad load back as a new commit, atomic schema validation, optimistic concurrency |
+| [llm-data-automation](https://github.com/harishsingi/llm-data-automation) | `python -m llm_data_automation` | LLM-assisted data automation: deterministic gates first, redacted LLM triage with audit log, human approval before any action, cross-source reconciliation, MCP-style tools, n8n-style workflow export |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
