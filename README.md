@@ -169,6 +169,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [delta-lake-time-travel](https://github.com/harishsingi/delta-lake-time-travel) | `python -m delta_time_travel` | Versioned table: JSON transaction log, time travel by version or timestamp, restore that rolls a bad load back as a new commit, atomic schema validation, optimistic concurrency |
 | [llm-data-automation](https://github.com/harishsingi/llm-data-automation) | `python -m llm_data_automation` | LLM-assisted data automation: deterministic gates first, redacted LLM triage with audit log, human approval before any action, cross-source reconciliation, MCP-style tools, n8n-style workflow export |
 | [fleet-telemetry-reliability-analytics](https://github.com/harishsingi/fleet-telemetry-reliability-analytics) | `python -m fleet_telemetry` | Fleet telemetry reliability: micro-batch ingestion with checkpointing, validation and quarantine, transparent failure-risk scoring with top driver, maintenance windows, fleet drift checks |
+| [lead-scoring-pipeline](https://github.com/harishsingi/lead-scoring-pipeline) | `python -m lead_scoring` | Lead scoring: point-in-time features with leakage guard, interpretable logistic model, per-lead driver explanations, PSI drift monitoring, quarantine |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
