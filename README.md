@@ -172,6 +172,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [lead-scoring-pipeline](https://github.com/harishsingi/lead-scoring-pipeline) | `python -m lead_scoring` | Lead scoring: point-in-time features with leakage guard, interpretable logistic model, per-lead driver explanations, PSI drift monitoring, quarantine |
 | [lending-risk-analytics](https://github.com/harishsingi/lending-risk-analytics) | `python -m lending_risk` | Lending portfolio analytics: vintage cumulative defaults, roll-rate transitions, 30+/60+/90+ delinquency curves, grade and purpose segmentation, DQ gates and quarantine |
 | [kubernetes-data-pipelines](https://github.com/harishsingi/kubernetes-data-pipelines) | `python -m k8s_data_pipelines` | Kubernetes data pipelines: workload-driven Job and HPA planning, deterministic manifest rendering, Airflow pod-per-step orchestration sketch, validated local ETL with quarantine |
+| [causal-inference-experiments](https://github.com/harishsingi/causal-inference-experiments) | `python -m causal_inference` | Causal inference: difference-in-differences with placebo pre-trend check, synthetic control with simplex weights, A/B tests separating statistical and practical significance, validation and quarantine |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
