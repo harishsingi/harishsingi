@@ -174,6 +174,7 @@ The base architecture above is the main one. Each project below is one applicati
 | [kubernetes-data-pipelines](https://github.com/harishsingi/kubernetes-data-pipelines) | `python -m k8s_data_pipelines` | Kubernetes data pipelines: workload-driven Job and HPA planning, deterministic manifest rendering, Airflow pod-per-step orchestration sketch, validated local ETL with quarantine |
 | [causal-inference-experiments](https://github.com/harishsingi/causal-inference-experiments) | `python -m causal_inference` | Causal inference: difference-in-differences with placebo pre-trend check, synthetic control with simplex weights, A/B tests separating statistical and practical significance, validation and quarantine |
 | [nlp-text-classification](https://github.com/harishsingi/nlp-text-classification) | `python -m nlp_text_classification` | NLP text classification: TF-IDF + Naive Bayes topic and sentiment models with per-token explanations, low-confidence review routing, PSI drift checks, BERT fine-tuning sketch, validation and quarantine |
+| [bi-migration-quicksight](https://github.com/harishsingi/bi-migration-quicksight) | `python -m bi_migration` | BI migration toolkit: legacy dashboard inventory, complexity scoring, retire-or-migrate disposition, visual mapping with unsupported visuals named, wave planning, legacy vs rebuilt parity validation, quarantine |
 
 > These repos are clean-room portfolio recreations of production work. All data is synthetic, and no proprietary code, data, schema names, or internal system details from any employer are included.
 
